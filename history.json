@@ -1,0 +1,18 @@
+[
+ {
+  "time": "2026-12-06 07:08 UTC",
+  "commit": "8402931a",
+  "sha": "8402931a89f2bba60d3953bee9b3fcb880df3af9",
+  "url": "https://github.com/gotm-model/source",
+  "subject": "test_report.py: every pytest name (parameters with quotes and braces)",
+  "cases_commit": "d3577a6",
+  "steps": {
+   "Build": "passed",
+   "Unit tests": "passed",
+   "Test cases": "passed",
+   "Same results as the previous run": "skipped",
+   "Python tests": "passed",
+   "Python and Fortran bit-identical": "passed"
+  }
+ }
+]
