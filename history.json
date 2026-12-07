@@ -1,5 +1,21 @@
 [
  {
+  "time": "2026-12-07 01:05 UTC",
+  "commit": "d696c6c5",
+  "sha": "d696c6c58571ce5e63d0461dab5a49320314ed66",
+  "url": "https://github.com/gotm-model/source",
+  "subject": "Unit tests: real(rk) from gotm_kinds instead of REALTYPE",
+  "cases_commit": "d3577a6",
+  "steps": {
+   "Build": "passed",
+   "Unit tests": "passed",
+   "Test cases": "passed",
+   "Same results as the previous run": "failed",
+   "Python tests": "passed",
+   "Python and Fortran bit-identical": "passed"
+  }
+ },
+ {
   "time": "2026-12-06 07:08 UTC",
   "commit": "8402931a",
   "sha": "8402931a89f2bba60d3953bee9b3fcb880df3af9",
