@@ -1,5 +1,21 @@
 [
  {
+  "time": "2026-12-09 01:06 UTC",
+  "commit": "a05c031f",
+  "sha": "a05c031fb05d243952b9319358556aee7c51ce94",
+  "url": "https://github.com/gotm-model/source",
+  "subject": "CI regression: build with CVMix, so that the CVMix setups of gotm-cases are checked as well",
+  "cases_commit": "d3577a6",
+  "steps": {
+   "Build": "passed",
+   "Unit tests": "passed",
+   "Test cases": "passed",
+   "Same results as the previous run": "passed",
+   "Python tests": "passed",
+   "Python and Fortran bit-identical": "passed"
+  }
+ },
+ {
   "time": "2026-12-08 01:05 UTC",
   "commit": "a8163b8f",
   "sha": "a8163b8f4584de218c394ab4e51eff16fc986259",
