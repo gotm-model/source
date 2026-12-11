@@ -18,7 +18,10 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Install gfortran (gcc), NetCDF, Ninja
-        run: brew install gcc netcdf-fortran ninja
+        run: |
+          brew install gcc netcdf-fortran ninja
+          # nf-config --flibs gives -lnetcdf without Homebrew's lib directory
+          echo "LIBRARY_PATH=$(brew --prefix)/lib" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
