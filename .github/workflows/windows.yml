@@ -33,6 +33,7 @@ jobs:
             mingw-w64-ucrt-x86_64-ninja
             mingw-w64-ucrt-x86_64-netcdf-fortran
             mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-numpy
       - uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -70,7 +71,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Install gfortran, NetCDF, Ninja
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gfortran libnetcdff-dev ninja-build
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gfortran libnetcdff-dev ninja-build python3-numpy
       - uses: actions/checkout@v4
         with:
           submodules: recursive
