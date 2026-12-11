@@ -1,0 +1,96 @@
+name: macOS (gfortran, Homebrew)
+# GOTM on macOS (Apple silicon) with Homebrew's gcc (gfortran), netcdf-fortran and Ninja.
+# Builds with all options, runs the unit test and every case of gotm-cases (branch v7), and
+# compares the output with the same cases run on Linux (gfortran too). Results need not be
+# bit-identical across systems; the comparison shows how close they are.
+on:
+  push:
+    branches: ["test/macos*"]
+  workflow_dispatch:
+
+env:
+  CASES_REPO: gotm-model/cases
+  CASES_REF: v7
+  CMAKE_ARGS: -DGOTM_USE_FABM=ON -DGOTM_USE_CVMIX=ON -DGOTM_USE_STIM=ON -DCMAKE_BUILD_TYPE=Release
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - name: Install gfortran (gcc), NetCDF, Ninja
+        run: brew install gcc netcdf-fortran ninja
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CASES_REPO }}
+          ref: ${{ env.CASES_REF }}
+          path: gotm-cases
+      - name: Versions
+        run: |
+          gfortran --version | head -1
+          cmake --version | head -1
+          nf-config --version || true
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_Fortran_COMPILER=gfortran $CMAKE_ARGS
+      - name: Build
+        run: cmake --build build --parallel
+      - name: gotm --version
+        run: ./build/gotm --version
+      - name: Unit test (several turbulence columns in one process)
+        run: |
+          cmake --build build --target gotm_tests
+          ./build/tests/test_turbulence_columns
+      - name: Test cases
+        run: python tools/regression.py run --cases gotm-cases --exe "$PWD/build/gotm" -j 4 --report cases.json out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-macos
+          path: |
+            out
+            cases.json
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install gfortran, NetCDF, Ninja
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gfortran libnetcdff-dev ninja-build python3-numpy
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CASES_REPO }}
+          ref: ${{ env.CASES_REF }}
+          path: gotm-cases
+      - name: Build
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_Fortran_COMPILER=gfortran $CMAKE_ARGS
+          cmake --build build --parallel
+      - name: Test cases
+        run: python3 tools/regression.py run --cases gotm-cases --exe "$PWD/build/gotm" -j 4 out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-linux
+          path: out
+
+  compare:
+    needs: [macos, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+      - name: Python packages
+        run: pip install numpy netCDF4
+      - name: macOS against Linux (differences are reported, not an error)
+        run: python3 tools/regression.py compare out-linux out-macos/out --report compare.json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compare
+          path: compare.json
