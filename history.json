@@ -1,5 +1,21 @@
 [
  {
+  "time": "2026-12-12 01:05 UTC",
+  "commit": "c955c572",
+  "sha": "c955c572f33a93af36b440b053224ff4519e8bde",
+  "url": "https://github.com/gotm-model/source",
+  "subject": "docs workflow: fetch the release tags of gotm-model/code (6.0.x)",
+  "cases_commit": "42e45c3",
+  "steps": {
+   "Build": "passed",
+   "Unit tests": "passed",
+   "Test cases": "passed",
+   "Same results as the previous run": "passed",
+   "Python tests": "passed",
+   "Python and Fortran bit-identical": "passed"
+  }
+ },
+ {
   "time": "2026-12-11 01:05 UTC",
   "commit": "08455a74",
   "sha": "08455a742327c6982bf8165e39c699b59f28190b",
